@@ -40,7 +40,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 Manrope,system
 .os-doc-head{background:var(--deep);color:var(--fg);padding:14px 16px;display:flex;align-items:center;gap:12px;border-bottom:3px solid var(--blue)}
 .os-doc-head img{width:72px;height:auto;background:#fff;border-radius:5px;padding:3px}
 .os-doc-head .shop{font-weight:800;letter-spacing:-.02em;font-size:14px}
-.os-doc-head .doc{font:10px 'DM Mono',monospace;letter-spacing:2px;color:var(--muted);margin-top:2px}
+.os-doc-head .doc{font:10px 'DM Mono',monospace;letter-spacing:2px;color:#ffffff;margin-top:2px}
 .os-body{padding:16px;display:grid;gap:12px}
 .os-block{border:1px solid var(--line);border-radius:10px;padding:12px;background:var(--surface)}
 .os-block h3,.os-check h4{margin:0 0 8px;font-size:10px;letter-spacing:1.6px;text-transform:uppercase;color:#79b7ff;font-family:'DM Mono',monospace;font-weight:500}
@@ -69,7 +69,7 @@ body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 Manrope,system
 .os-pdf-head{display:flex;gap:10px;align-items:center;border-bottom:2px solid #16233a;padding-bottom:8px;margin-bottom:8px}
 .os-pdf-head img{width:44px;height:auto;background:#fff;border-radius:3px;padding:2px}
 .os-pdf-head strong{display:block;font-size:12px}.os-pdf-head span{font:9px 'DM Mono',monospace;letter-spacing:2px}
-.os-pdf-body{display:grid;gap:6px}
+.os-pdf-body{display:grid;gap:6px}.os-pdf-body p{color:#4d5d73}
 .os-pdf-foot{margin-top:10px;border-top:1px solid #dbe4ee;padding-top:6px;font-size:9px;color:#576a82}
 /* ===== Evolução comercial: planos ===== */
 .plans-note{display:grid;gap:10px;margin-top:18px}
@@ -82,11 +82,11 @@ body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.65 Manrope,system
 .plans-compare td:first-child{color:var(--fg);font-weight:650}.plans-compare td:not(:first-child){text-align:center;color:var(--muted)}
 .plans-compare td.yes{color:#7fe0b2}.plans-compare td.no{color:#e5ae47}
 @media(max-width:900px){.comm,.os-layout{grid-template-columns:minmax(0,1fr)}.closing-grid{grid-template-columns:repeat(2,1fr)}.head{flex-wrap:wrap}.nav{gap:14px;font-size:12px}.brand img{width:128px}}
-@media(max-width:620px){.closing-grid{grid-template-columns:1fr}.os-check{grid-template-columns:1fr}}
+@media(max-width:620px){.closing-grid{grid-template-columns:1fr}.os-check{grid-template-columns:1fr}.head{flex-wrap:wrap;row-gap:8px}#theme{order:-1;flex:0 0 auto}nav{flex:1 1 100%;flex-wrap:wrap}.nav a{flex:1 1 auto;justify-content:center}}
 </style>
 </head>
 <body>
-<header><div class="head"><a class="brand" href="#top" aria-label="NEXVION início"><img src="preview-ui/assets/logo.png" alt="NEXVION Tecnologia e Soluções"><span>CAR SERVICE</span></a><nav aria-label="Navegação principal"><a href="#recursos">Recursos</a><a href="#comissoes">Comissões</a><a href="#ordens">Ordens</a><a href="#demo">Demonstração</a><a href="#planos">Planos</a><a href="#downloads">Downloads</a><button id="theme" type="button">☼ Tema</button></nav></div></header>
+<header><div class="head"><a class="brand" href="#top"><img src="preview-ui/assets/logo.png" alt=""><span>CAR SERVICE</span></a><nav aria-label="Navegação principal"><a href="#recursos">Recursos</a><a href="#comissoes">Comissões</a><a href="#ordens">Ordens</a><a href="#demo">Demonstração</a><a href="#planos">Planos</a><a href="#downloads">Downloads</a><button id="theme" type="button">☼ Tema</button></nav></div></header>
 <main class="wrap" id="top">
 <div class="hero"><div class="hero-copy reveal"><span class="eyebrow">NEXVION CAR SERVICE</span><h1>Clareza para cuidar de <em>cada detalhe.</em></h1><p>Uma operação mais simples para a oficina inteira. Organize atendimentos, acompanhe resultados e mantenha cada etapa do serviço sob controle.</p><div class="hero-actions"><a class="btn" href="#demo">Explorar a demonstração <span>↘</span></a><a class="btn secondary" href="#planos">Conhecer planos</a></div><div class="micro">GESTÃO LOCAL · CONTROLE INTEGRADO · FEITA PARA OFICINAS</div></div>
 <div class="hero-summary reveal"><article class="card"><span class="tag">NEXVION / GESTÃO INTEGRADA</span><h2>Uma visão completa da oficina.</h2><div class="hero-summary-grid"><div><span class="feature-icon">OS</span><h3>Ordens de serviço</h3><p>Organize cada atendimento.</p></div><div><span class="feature-icon">CV</span><h3>Clientes e veículos</h3><p>Histórico em um só lugar.</p></div><div><span class="feature-icon">FC</span><h3>Financeiro</h3><p>Acompanhe seus resultados.</p></div><div><span class="feature-icon">EP</span><h3>Estoque</h3><p>Controle peças e catálogo.</p></div></div><a class="btn secondary" href="#demo">Ver demonstração ↘</a></article></div>
