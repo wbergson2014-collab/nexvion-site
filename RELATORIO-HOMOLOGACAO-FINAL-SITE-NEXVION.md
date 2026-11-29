@@ -85,7 +85,7 @@ Medição via Performance API / PerformanceObserver na página (localhost, carre
 | **Recursos** | 5 requests | — | CSS (Google Fonts), 1 imagem, 2–3 woff2 |
 | **JavaScript** | nenhum bundle externo; JS inline pequeno; sem framework | — | sem JS desnecessário |
 
-**Fontes:** `Manrope`, `DM Mono`, `DM Sans`-family via `fonts.googleapis.com`; carregadas com `display=swap`. Sem `preload`/`preconnect` adicionado (não houve ganho comprovado). Não há bloqueio de renderização significativo.
+**Fontes:** `Manrope`, `DM Mono` via `fonts.googleapis.com` (`display=swap`). Sem `preload`/`preconnect` adicionado (não houve ganho comprovado). Não há bloqueio de renderização significativo.
 
 **Imagens:** única imagem `preview-ui/assets/logo.png`; `image-aspect-ratio` passa no Lighthouse; sem otimização extra aplicada (ganho não comprovado).
 
