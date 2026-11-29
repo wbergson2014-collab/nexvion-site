@@ -122,6 +122,8 @@ export async function start() {
   function render(){frame=requestAnimationFrame(render);if(!visible||!dirty)return;const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix();renderer.render(scene,camera);dirty=false;}
   render(); active=true;
   status.textContent='Hilux 3D · arraste para girar · role para aproximar';
-  document.querySelector('#load').hidden=true;
+  const loadButton=document.querySelector('#load');
+  loadButton.hidden=true;
+  loadButton.style.display='none';
   window.addEventListener('pagehide',()=>{cancelAnimationFrame(frame);ro.disconnect();io.disconnect();controls.dispose();renderer.dispose();},{once:true});
 }
