@@ -320,3 +320,42 @@ Continuação da evolução visual premium; aplicado **após** homologação, **
 ### 9.8 Restrições reafirmadas
 - ❌ Sem push / merge / deploy. ❌ Sem produção. ❌ Sem novas alterações visuais. ❌ Sem Car Service/Control. ❌ Sem Codex. ❌ Sem produção DB. ❌ Sem serviços pagos. ❌ Nada publicado.
 - ✅ **Aguardando autorização expressa para publicação.**
+
+---
+
+## 10. PUBLICAÇÃO OFICIAL EXECUTADA (autorização expressa concedida)
+
+**Autorização:** usuário concedeu "AUTORIZAÇÃO CONCEDIDA PARA PUBLICAÇÃO" após homologação visual aprovada. **Sem novas alterações visuais.** Este relatório **não é exposto** no site publicado. Seção 9 (pre-publicação) fica superada por esta.
+
+### 10.1 Estado da árvore antes da publicação
+- `git status --porcelain` vazio. Tudo commitado. Branch `feat/evolucao-comercial-saas`. Checkpoint rollback `rollback-publicado-pre-publish` = `068aae1`.
+- `origin/main` verificado (`068aae1`) antes; **alterações de outros agentes preservadas**; trabalho local do usuário não sobrescrito; **não** tocado `nexvion-site-main`; **não** tocado Car Service/Control/Central histórico/DB/ShardCloud/Codex.
+
+### 10.2 Publicação executada (exclusivamente site comercial)
+- **Push** `feat/evolucao-comercial-saas` → `origin`.
+- **Merge** `--no-ff` `feat` → `publish` (`origin/main`); **não expor** relatórios técnicos nem screenshots de testes no site: removidos do `publish` (`RELATORIO-*`, `screenshots/`, `screenshots-after/`, `docs/`); permanecem commitados no `feat`. 
+- **Push** `publish` → `origin/main`. `origin/main` = `2ce27b00f1d86ca823cede221086d632a0777e72`. **Merge** + **deploy** (GitHub Pages) executados **só para `nexvion-site`.**
+
+### 10.3 Endereço oficial + infra preservados
+- **Oficial:** `https://wbergson2014-collab.github.io/nexvion-site/`. HTTPS. Domínio, DNS, infraestrutura de hospedagem, `main`, GitHub Pages preservados; canonical inalterado. Nada migra.
+
+### 10.4 Commit publicado
+- `origin/main` = **`2ce27b00f1d86ca823cede221086d632a0777e72`** (merge + remoção de artefatos). Site estático `index.html` + `preview-ui/` + `preview-3d/` + `robots.txt` + `README.md`.
+
+### 10.5 Validação em produção (após rebuild)
+- Domínio oficial **200** HTTPS; título `NEXVION Car Service`; **h1** novo `Sua oficina sob controle…`; canonical; favicon; `robots.txt` 200; `logo.png` + `logo-dark.png` 200; `preview-ui` 200; `preview-3d` intacto.
+- **Lighthouse produção 100/100/100** (a11y/SEO/best practices) **0** falhas; **0** erros console; **0** HTTP≥400; sem exposição de relatórios/screenshots/arquivos internos/credenciais; sem pagamento real; sem download não homologado; homologação preservada; preços/design/SEO/a11y/mobile preservados.
+- **Playwright produção:** sem overflow 360–2560 + mobile; hambúrguer; tema claro/escuro; comissões (R$ 104,40 Bianca); OS (swatch→`#5b4bd8`); `#annual` (R$0/40/80→R$0/432/864); interações intactas; dados fictícios.
+
+### 10.6 Procedimento de ROLLBACK (não executado; pronto; exige autorização expressa)
+- Checkpoint: tag `rollback-publicado-pre-publish` = `068aae1` (main anterior). 
+- Reverter merge: `git checkout main; git revert -m 1 2ce27b0; git push origin main`. 
+- **ou** restaurar main: `git push origin rollback-publicado-pre-publish:main` (ou `git reset --hard 068aae1 && git push --force-with-lease origin main`, autorizado). 
+- Rebuild GitHub Pages; verificar URL. Não tocar produção/DB; restaurar design via `nexvion-site-final-publicacao` ou `checkpoint-pre-evolucao-visual-premium`. 
+- Se ocorrer falha crítica, executar rollback.
+
+### 10.7 Preview local mantido
+- `http://localhost:8080/` + rede `http://<IP-local>:8080/`. Não destruído. 
+
+### 10.8 Não tocado
+- NEXVION Car Service; NEXVION Control; Central histórico; bancos; ShardCloud; auditoria Codex; contas/licenças; pagamentos; downloads não homologados; produção exceto site comercial autorizado.
