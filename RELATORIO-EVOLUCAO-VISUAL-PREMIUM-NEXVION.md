@@ -268,3 +268,55 @@ Continuação da evolução visual premium; aplicado **após** homologação, **
 - **Playwright** nas 7 resoluções + menu hambúrguer + teclado + `prefers-reduced-motion` + interações; **0** overflow; `.sw`/CTA/`.nav-toggle` 44px; `.pricing` 1 coluna.
 - **Funcional preservado** (comissões/cálculo, OS, planos `#annual`, tema, navegação, skip-link, CTA, hambúrguer, SEO/a11y/perf).
 - **Screenshots** `screenshots-after/` incluindo `mobile-menu-open-390.png`, `section-ordens-390.png`, `section-planos-390.png`.
+
+---
+
+## 9. HOMOLOGAÇÃO VISUAL APROVADA — ESTADO FINAL + PREPARAÇÃO PARA PUBLICAÇÃO (NÃO EXECUTADA)
+
+**Homologação:** aprovada pelo usuário ("HOMOLOGAÇÃO VISUAL APROVADA. Versão desktop e mobile aprovada."). **Nenhuma nova alteração visual** nesta etapa. **Sem push / merge / deploy. Sem alterar produção. Sem interferir na auditoria do Codex. Aguardando autorização expressa para publicação.**
+
+### 9.1 Preservação integral do design atual
+- `index.html` **inalterado** nesta etapa; nada removido; nenhum token/componente/CSS/JS/HTML alterado visualmente. Diff vs HEAD vazio.
+- Car Service / Control / site oficial / produção / bancos / serviços pagos intocados. Preços e regras aprovadas preservados. Dados fictícios preservados.
+
+### 9.2 Confirmação de que todas as alterações estão commitadas
+- `git status --porcelain` vazio. **Árvore limpa.** Tudo commitado.
+- Branch `feat/evolucao-comercial-saas`.
+- HEAD (site final): `041405a493356f48cae1e79feba0601f1ff90151` + este relatório (commit local subsequente).
+- Checkpoint pré-evolução: `checkpoint-pre-evolucao-visual-premium`. Histórico local completo.
+- **Tag local de versão final:** `nexvion-site-final-publicacao`.
+- `index.html`, `preview-ui/assets/logo.png`, `preview-ui/assets/logo-dark.png`, `robots.txt`, `screenshots/`, `screenshots-after/`, `RELATORIO-*`, `docs/` commitados.
+
+### 9.3 Versão final preparada para publicação
+- Conteúdo servível estático em `index.html` + `preview-ui/` + `robots.txt`. Sem build/dependências. Sem pacotes. Sem serviços pagos.
+- Caminho de publicação preparado **mas não executado** (ver 9.5).
+
+### 9.4 Endereço oficial preservado
+- **Oficial:** `https://wbergson2014-collab.github.io/nexvion-site/`.
+- `<link rel="canonical" ... href="https://wbergson2014-collab.github.io/nexvion-site/">` **inalterado**; `og:url` inalterado. Repositório `wbergson2014-collab/nexvion-site`. Nada migra domínio. (Publicação futura seria sobre `main`, mesma URL.)
+
+### 9.5 Procedimento de PUBLICAÇÃO (documentado; NÃO executado; exige autorização expressa)
+
+> Pré-requisito: usuário autoriza expressamente "publicar/push/merge/deploy". Hoje não autorizado.
+
+1. `cd` no worktree da branch `feat/evolucao-comercial-saas`.
+2. `git status --porcelain` vazio; `git pull --rebase`; reexecutar smoke (Lighthouse 100/100/100 claro+escuro; responsividade 360–2560 + mobile; 0 console; interações; preços; dados fictícios; sem pagamento).
+3. Backup/tag rollback no alvo atual: `git tag backup-main-pre-publish <main-atual>`; `git push origin backup-main-pre-publish`. (main atual = `068aae1`.)
+4. (Autorizado) `git checkout main`; `git merge --no-ff feat/evolucao-comercial-saas`; `git push origin main`. (Sem merge agora.)
+5. GitHub Pages rebuild na mesma URL. Verificar `https://wbergson2014-collab.github.io/nexvion-site/`: página carrega, canonical, `robots.txt`, `favicon`, `logo.png`, `logo-dark.png`, `preview-ui/`, sem 404, sem console, Lighthouse, mobile, `#comissoes`/`#ordens`/`#planos`, dados fictícios, sem pagamento.
+6. (Alternativa sem merge: `git push origin feat/...` + configurar Pages branch; endereço preservado; não executado.)
+
+### 9.6 Procedimento de ROLLBACK (documentado; NÃO executado; exige autorização expressa)
+
+1. Sem ações novas necessárias no site local. Site é estático; rollback = restaurar commit + rebuild.
+2. `git checkout main`; `git push origin backup-main-pre-publish:main` **ou** `git revert -m 1 <merge-sha>`; **ou** `git reset --hard 068aae1 && git push --force-with-lease origin main`. (Autorizado; não executado.)
+3. Rebuild GitHub Pages. Verificar URL oficial restaurada. Não tocar produção/DB. Nada foi publicado; nada a desfazer hoje.
+4. Volta segura ao preview local `http://localhost:8080/`. Restauração integral do design = checkout `nexvion-site-final-publicacao` (ou `checkpoint-pre-evolucao-visual-premium` para estado anterior).
+
+### 9.7 Preview local mantido
+- `python -m http.server 8080 --bind 0.0.0.0 --directory "C:\Projetos\Guia-Visual-Rotas\work\nexvion-site-evolucao-comercial"`.
+- `http://localhost:8080/` (200) + `http://<IP-local>:8080/`. Preview ativo. **Não destruído.**
+
+### 9.8 Restrições reafirmadas
+- ❌ Sem push / merge / deploy. ❌ Sem produção. ❌ Sem novas alterações visuais. ❌ Sem Car Service/Control. ❌ Sem Codex. ❌ Sem produção DB. ❌ Sem serviços pagos. ❌ Nada publicado.
+- ✅ **Aguardando autorização expressa para publicação.**
